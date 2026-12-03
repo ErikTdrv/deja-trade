@@ -9,6 +9,7 @@ export interface Env {
   PORT: number;
   KAFKA_BROKERS: string;
   KAFKA_CLIENT_ID: string;
+  OPENAI_API_KEY: string;
 }
 
 // api/.env wins over the repo-root .env; real env vars win over both.
@@ -54,6 +55,7 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     PORT: int('PORT', 3000),
     KAFKA_BROKERS: str('KAFKA_BROKERS'),
     KAFKA_CLIENT_ID: str('KAFKA_CLIENT_ID'),
+    OPENAI_API_KEY: str('OPENAI_API_KEY'),
   };
 
   if (errors.length) {
