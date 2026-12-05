@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 import { OutboxService } from '../outbox/outbox.service';
 import type { NewTrade } from './new-trade';
 import { Trade } from './trade.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 export interface InsertBatchResult {
   inserted: number;
@@ -14,7 +15,14 @@ export class TradesService {
   constructor(
     private readonly dataSource: DataSource,
     private readonly outboxService: OutboxService,
+    @InjectRepository(Trade)
+    private readonly tradeRepository: Repository<Trade>,
   ) {}
+
+  async findByIds(tradeIds: string[]): Promise<Trade[]> {
+    if (!tradeIds.length) return [];
+    return await this.tradeRepository.findBy({ id: In(tradeIds) });
+  }
 
   async insertBatch(trades: NewTrade[]): Promise<InsertBatchResult> {
     if (trades.length === 0) return { inserted: 0, duplicates: 0 };
