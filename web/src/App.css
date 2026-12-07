@@ -1,0 +1,110 @@
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.subtitle {
+  color: #666;
+  margin-top: -8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  flex: 1;
+}
+
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  background: #1f6feb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+  padding: 8px 20px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.error {
+  color: #c62828;
+}
+
+.analysis {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.stat h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.stat p {
+  margin: 2px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.description {
+  max-width: 360px;
+}
+
+.win {
+  color: #2e7d32;
+}
+
+.loss {
+  color: #c62828;
+}

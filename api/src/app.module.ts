@@ -8,6 +8,7 @@ import { TradesModule } from './trades/trades.module';
 import { ImportModule } from './import/import.module';
 import { KafkaModule } from './kafka/kafka.module';
 import { EmbeddingWorkerModule } from './embeddings/worker/embeddingWorker.module';
+import { TradeAnalysesModule } from './trade-analyses/trade-analyses.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { EmbeddingWorkerModule } from './embeddings/worker/embeddingWorker.modul
     ImportModule,
     KafkaModule,
     EmbeddingWorkerModule,
+    TradeAnalysesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
