@@ -32,7 +32,9 @@ export class KafkaService implements OnModuleInit, OnApplicationShutdown {
   }
 
   createConsumer(groupId: string): KafkaJS.Consumer {
-    const consumer = this.kafka.consumer({ kafkaJS: { groupId, fromBeginning: true } });
+    const consumer = this.kafka.consumer({
+      kafkaJS: { groupId, fromBeginning: true },
+    });
     this.consumers.push(consumer);
     return consumer;
   }

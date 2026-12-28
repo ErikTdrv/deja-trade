@@ -63,4 +63,7 @@ export class Trade {
 
   @Column({ type: 'text', nullable: true })
   description: string | null;
+
+  @Column({ name: 'description_en', type: 'text', nullable: true })
+  descriptionEn: string | null;
 }
