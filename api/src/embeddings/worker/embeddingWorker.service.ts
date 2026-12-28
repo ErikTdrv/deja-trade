@@ -11,6 +11,7 @@ import { Trade } from '../../trades/trade.entity';
 import { TradesService } from '../../trades/trades.service';
 import { EmbeddingProvider } from '../embedding-provider';
 import { TradeEmbeddingService } from '../trade-embedding.service';
+import { Translator } from '../../translator/translator';
 
 @Injectable()
 export class EmbeddingWorker implements OnApplicationBootstrap {
@@ -19,6 +20,7 @@ export class EmbeddingWorker implements OnApplicationBootstrap {
     private readonly tradesService: TradesService,
     private readonly embeddingProviderService: EmbeddingProvider,
     private readonly tradeEmbeddingService: TradeEmbeddingService,
+    private readonly translator: Translator,
   ) {}
 
   async onApplicationBootstrap() {
@@ -48,12 +50,19 @@ export class EmbeddingWorker implements OnApplicationBootstrap {
     );
     if (!embeddableTrades.length) return;
 
+    const translatedEmbeddableTrades = await this.translator.bulkTranslate(
+      embeddableTrades.map((trade) => ({
+        id: trade.id,
+        description: trade.description,
+      })),
+    );
+
     const vectors = await this.embeddingProviderService.bulkEmbed(
-      embeddableTrades.map((trade) => trade.description),
+      translatedEmbeddableTrades.map((trade) => trade.description),
     );
 
     await this.tradeEmbeddingService.saveMany(
-      embeddableTrades.map((trade, i) => ({
+      translatedEmbeddableTrades.map((trade, i) => ({
         tradeId: trade.id,
         embedding: vectors[i],
       })),
