@@ -27,10 +27,12 @@ export class OpenAIEmbeddingProvider extends EmbeddingProvider {
       const response = await this.client.embeddings.create({
         model: this.model,
         input: chunk,
+        dimensions: 1536
       });
       const ordered = [...response.data].sort((a, b) => a.index - b.index);
       embeddings.push(...ordered.map((item) => item.embedding));
     }
+
 
     return embeddings;
   }
